@@ -1,0 +1,41 @@
+﻿@model List<string>
+
+<h2>Documentos Generados</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Archivo</th>
+            <th>Acciones</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var archivo in Model)
+        {
+            <tr>
+
+                <td>@archivo</td>
+
+                <td>
+
+                    <a href="/documentos/@archivo" target="_blank" class="btn btn-primary">
+                        Abrir
+                    </a>
+
+                    <a href="/documentos/@archivo" download class="btn btn-success">
+                        Descargar
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Registro";
+}
+
+<div class="container-fluid d-flex justify-content-center align-items-center vh-100"
+     style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+
+    <div class="card p-4 shadow-lg" style="width:420px; border-radius:15px;">
+
+        <!-- LOGO -->
+        <div class="text-center mb-3">
+            <img src="~/images/logo.png" style="
+            width:170px;
+            border-radius:12px;
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+            " />
+        </div>
+
+        <h4 class="text-center mb-3 fw-bold">Crear Usuario</h4>
+
+        <!-- ERROR -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-floating mb-2">
+                <input name="Nombre" class="form-control" placeholder="Nombre" required />
+                <label>Nombre completo</label>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input name="Email" type="email" class="form-control" placeholder="Email" required />
+                <label>Email</label>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input id="password" name="password" type="password" class="form-control" placeholder="Contraseña" required />
+                <label>Contraseña</label>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input id="confirmarPassword" name="confirmarPassword" type="password" class="form-control" placeholder="Confirmar" required />
+                <label>Confirmar contraseña</label>
+            </div>
+
+            <!-- FUERZA PASSWORD -->
+            <div class="mb-2">
+                <small>Seguridad de contraseña</small>
+                <div class="progress">
+                    <div id="passwordStrength" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <select name="Rol" class="form-control mb-3">
+                <option value="Admin">Admin</option>
+                <option value="Vendedor">Vendedor</option>
+            </select>
+
+            <button class="btn btn-danger w-100 fw-bold">Registrar</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a asp-controller="Usuarios" asp-action="Index">
+                ← Volver a usuarios
+            </a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const password = document.getElementById("password");
+        const bar = document.getElementById("passwordStrength");
+
+        password.addEventListener("input", () => {
+            let val = password.value;
+            let strength = 0;
+
+            if (val.length >= 6) strength++;
+            if (/[A-Z]/.test(val)) strength++;
+            if (/[0-9]/.test(val)) strength++;
+            if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+            let width = strength * 25;
+            bar.style.width = width + "%";
+
+            if (strength <= 1) bar.className = "progress-bar bg-danger";
+            else if (strength == 2) bar.className = "progress-bar bg-warning";
+            else if (strength == 3) bar.className = "progress-bar bg-info";
+            else bar.className = "progress-bar bg-success";
+        });
+    </script>
+}

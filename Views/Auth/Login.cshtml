@@ -1,0 +1,76 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Login</title>
+
+    <!-- 🔥 LOCAL (más rápido) -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+        .login-card {
+            width: 400px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+        .logo {
+            width: 150px;
+            border-radius: 10px;
+        }
+        .extra-links {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        .extra-links a {
+            color: #ddd;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card login-card shadow p-4">
+
+        <div class="text-center mb-3">
+            <img src="~/images/logo.png" class="logo" />
+        </div>
+
+        <h4 class="text-center mb-3">Iniciar Sesión</h4>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+        }
+
+        <form method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="returnUrl" value="@Context.Request.Query["ReturnUrl"]" />
+
+            <input name="email" class="form-control mb-2" placeholder="Correo" required />
+            <input name="password" type="password" class="form-control mb-2" placeholder="Contraseña" required />
+
+            <div class="extra-links mb-2">
+                <label><input type="checkbox" name="rememberMe" /> Recordarme</label>
+                <a asp-action="ForgotPassword">¿Olvidaste?</a>
+            </div>
+
+            <button class="btn btn-danger w-100">Entrar</button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

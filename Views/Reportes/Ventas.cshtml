@@ -1,0 +1,46 @@
+﻿@model IEnumerable<DealerSystem.Models.Ventas>
+
+<h2>Reporte de Ventas</h2>
+
+<div class="alert alert-info">
+
+    <strong>Total de Ventas:</strong> @ViewBag.TotalVentas <br />
+    <strong>Total Dinero Vendido:</strong> RD$ @ViewBag.TotalDinero
+
+</div>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+
+            <th>Fecha</th>
+            <th>Vehículo</th>
+            <th>Comprador</th>
+            <th>Precio</th>
+            <th>ITBIS</th>
+            <th>Total</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Fecha.ToShortDateString()</td>
+                <td>@item.VehiculosId</td>
+                <td>@item.Comprador</td>
+                <td>@item.Precio</td>
+                <td>@item.Total</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

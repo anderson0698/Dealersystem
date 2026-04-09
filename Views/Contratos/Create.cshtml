@@ -1,0 +1,129 @@
+﻿@model DealerSystem.Models.Contratos
+
+<h2>Crear Contrato</h2>
+
+<form asp-action="Create">
+
+    <div class="form-group">
+
+        <label>Tipo de contrato</label>
+
+        <select asp-for="TipoContrato" class="form-control">
+
+            <option value="">Seleccione</option>
+            <option>Contrato de Venta</option>
+            <option>Pagaré Notarial</option>
+            <option>Contrato de Financiamiento</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Vehículo</label>
+
+        <select asp-for="Vehiculos" class="form-control" id="VehiculoSelect">
+
+            <option value="">Seleccione</option>
+
+            @foreach (var v in ViewBag.Vehiculos)
+            {
+                <option value="@v.Id" data-precio="@v.Precio">
+
+                    @v.Marca @v.Modelo
+
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Comprador</label>
+
+        <select asp-for="Comprador" class="form-control">
+
+            <option value="">Seleccione</option>
+
+            @foreach (var c in ViewBag.Compradores)
+            {
+                <option value="@c.Id">@c.Nombre</option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Precio</label>
+
+        <input asp-for="Precio" id="Precio" class="form-control" />
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Observación</label>
+
+        <textarea asp-for="Observacion" class="form-control"></textarea>
+
+    </div>
+
+    <br>
+
+    <button class="btn btn-success">
+        Guardar Contrato
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+
+</form>
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("VehiculoSelect").addEventListener("change", function(){
+
+        let precio = this.options[this.selectedIndex].getAttribute("data-precio");
+
+        if(precio){
+
+        document.getElementById("Precio").value = precio;
+
+        }
+
+        });
+                <div class="form-group">
+
+        <label>Inicial</label>
+
+        <input asp-for="Inicial" class="form-control"/>
+
+        </div>
+
+        <div class="form-group">
+
+        <label>Cuotas</label>
+
+        <input asp-for="Cuotas" class="form-control"/>
+
+        </div>
+
+        <div class="form-group">
+
+        <label>Cuota Mensual</label>
+
+        <input asp-for="CuotaMensual" class="form-control"/>
+
+        </div>
+
+    </script>
+
+}

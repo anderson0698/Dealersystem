@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Contratos";
+}
+
+<h2 class="mb-4">📄 Gestión de Contratos</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card shadow text-center p-3">
+            <h4>🧾 Contrato de Venta</h4>@@model IEnumerable<DealerSystem.Models.FormularioDescargoModel>
+
+<h2>Lista de Descargos</h2>
+
+<table class="table">
+    <tr>
+        <th>Nombre</th>
+        <th>Cédula</th>
+        <th>Vehículo</th>
+        <th>Fecha</th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.CompradorNombre</td>
+        <td>@item.CompradorCedula</td>
+        <td>@item.VehiculoMarca @item.VehiculoModelo</td>
+        <td>@item.FechaContrato.ToShortDateString()</td>
+    </tr>
+}
+</table>
+            <p>Genera contrato estándar de venta.</p>
+            <a href="/Ventas" class="btn btn-success">Ir a Ventas</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow text-center p-3">
+            <h4>🏦 Financiamiento</h4>
+            <p>Contrato con condiciones de financiamiento.</p>
+            <a href="/Ventas" class="btn btn-warning">Ir a Ventas</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow text-center p-3">
+            <h4>📌 Reserva</h4>
+            <p>Contrato de separación de vehículo.</p>
+            <a href="/Ventas" class="btn btn-danger">Ir a Ventas</a>
+        </div>
+    </div>
+
+</div>

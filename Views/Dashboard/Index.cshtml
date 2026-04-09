@@ -1,0 +1,72 @@
+﻿<h2>Dashboard del Dealer</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h3>@ViewBag.VehiculosDisponibles</h3>
+                Vehículos Disponibles
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body text-center">
+                <h3>@ViewBag.VehiculosVendidos</h3>
+                Vehículos Vendidos
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h3>@ViewBag.TotalVentas</h3>
+                Total Ventas
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body text-center">
+                <h3>@ViewBag.TotalDinero</h3>
+                Dinero Generado
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+
+<h3>Gráfica de Ventas</h3>
+
+<canvas id="graficaVentas"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    var meses = @Html.Raw(Json.Serialize(ViewBag.Meses));
+    var montos = @Html.Raw(Json.Serialize(ViewBag.Montos));
+
+    var ctx = document.getElementById('graficaVentas').getContext('2d');
+
+    var chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+    labels: meses,
+    datasets: [{
+    label: 'Ventas por Mes',
+    data: montos
+    }]
+    },
+    options: {
+    responsive: true
+    }
+    });
+
+</script>

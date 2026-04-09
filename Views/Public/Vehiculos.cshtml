@@ -1,0 +1,124 @@
+﻿@model IEnumerable<DealerSystem.Models.Vehiculos>
+@{
+    ViewData["Title"] = "HAP Auto - Vehículos";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Usamos tu layout
+}
+
+<style>
+    /* Ajustes para página pública */
+    .header { text-align: center; padding: 30px 0; }
+    .header h1 { font-size: 3rem; color: #f97316; font-weight: bold; }
+    .filtros { margin-bottom: 30px; text-align: center; }
+    .card { border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); transition: transform 0.3s; }
+    .card:hover { transform: scale(1.03); }
+    .card-img-top { height: 200px; object-fit: cover; border-top-left-radius: 15px; border-top-right-radius: 15px; }
+    .status-badge { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: 5px; font-weight: bold; color: #fff; }
+    .disponible { background-color: #10b981; }
+    .vendido { background-color: #ef4444; }
+    .contacto { margin-top: 50px; text-align: center; color: #f9fafb; }
+    .contacto h4 { margin-bottom: 10px; color: #f97316; }
+    .social-links a { color: #f97316; margin: 0 10px; font-weight: bold; text-decoration: none; }
+    .social-links a:hover { text-decoration: underline; }
+    .pagination { justify-content: center; margin-top: 30px; }
+    /* WhatsApp flotante */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #25d366;
+        color: #fff;
+        padding: 15px;
+        border-radius: 50%;
+        font-size: 24px;
+        text-align:center;
+        z-index:1000;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+</style>
+
+<!-- HEADER -->
+<div class="container">
+    <div class="header">
+        <h1>HAP Auto</h1>
+        <p>Los mejores vehículos al alcance de tus manos</p>
+    </div>
+
+    <!-- FILTROS Y BUSCADOR -->
+    <div class="filtros">
+        <form method="get" class="row justify-content-center g-2">
+            <div class="col-auto">
+                <select class="form-select" name="estadoFiltro">
+                    <option value="Todos" selected="@(ViewBag.EstadoFiltro == "Todos" ? "selected" : null)">Todos</option>
+                    <option value="Disponible" selected="@(ViewBag.EstadoFiltro == "Disponible" ? "selected" : null)">Disponible</option>
+                    <option value="Vendido" selected="@(ViewBag.EstadoFiltro == "Vendido" ? "selected" : null)">Vendido</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <select class="form-select" name="orden">
+                    <option value="" selected="@(string.IsNullOrEmpty(ViewBag.Orden) ? "selected" : null)">Recientes</option>
+                    <option value="PrecioAsc" selected="@(ViewBag.Orden == "PrecioAsc" ? "selected" : null)">Precio: Menor a Mayor</option>
+                    <option value="PrecioDesc" selected="@(ViewBag.Orden == "PrecioDesc" ? "selected" : null)">Precio: Mayor a Menor</option>
+                    <option value="AnioAsc" selected="@(ViewBag.Orden == "AnioAsc" ? "selected" : null)">Año: Antiguo</option>
+                    <option value="AnioDesc" selected="@(ViewBag.Orden == "AnioDesc" ? "selected" : null)">Año: Reciente</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <input type="text" name="search" class="form-control" placeholder="Buscar Marca o Modelo..." value="@ViewBag.Search" />
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-warning">Filtrar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- LISTA DE VEHÍCULOS -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var v in Model)
+        {
+            <div class="col">
+                <div class="card position-relative">
+                    <img src="@(!string.IsNullOrEmpty(v.Imagen) ? v.Imagen : "/images/default-car.jpg")" class="card-img-top" alt="@v.Marca @v.Modelo" />
+                    <span class="status-badge @(v.Estado == "Disponible" ? "disponible" : "vendido")">@v.Estado</span>
+                    <div class="card-body">
+                        <h5 class="card-title">@v.Marca @v.Modelo</h5>
+                        <p class="card-text">
+                            Tipo: @v.Tipo <br />
+                            Año: @v.Anio <br />
+                            Color: @v.Color <br />
+                            Kilometraje: @v.Kilometraje km <br />
+                            Precio: $@v.Precio
+                        </p>
+                        <a href="https://wa.me/18295701812" target="_blank" class="btn btn-success w-100 mb-1">Contactar WhatsApp</a>
+                        <a href="https://wa.me/18096383721" target="_blank" class="btn btn-success w-100">Contactar WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="@(i == ViewBag.CurrentPage ? "page-item active" : "page-item")">
+                    <a class="page-link" href="@Url.Action("Vehiculos", new { estadoFiltro = ViewBag.EstadoFiltro, orden = ViewBag.Orden, search = ViewBag.Search, page = i })">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+
+    <!-- CONTACTO -->
+    <div class="contacto">
+        <h4>Contáctanos</h4>
+        <p>Teléfono: <strong>829-570-1812 / 809-638-3721</strong></p>
+        <p>Dirección: <strong>C/Mazonería #43 Esq. Curazao, Santo Domingo Este</strong></p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/1ENVHxoUUd/?mibextid=wwXIfr" target="_blank">Facebook</a> |
+            <a href="https://www.instagram.com/hap_autos?igsh=MXZpMmZhaHkyaGpsMw==" target="_blank">Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/18295701812" target="_blank" class="whatsapp-float"><i class="bi bi-whatsapp"></i></a>

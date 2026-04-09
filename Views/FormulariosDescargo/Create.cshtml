@@ -1,0 +1,36 @@
+﻿@model DealerSystem.Models.FormularioDescargoModel
+
+@{
+    ViewData["Title"] = "Crear Descargo";
+}
+
+<h2>Formulario de Descargo</h2>
+
+<form asp-action="Create">
+
+    <div class="form-group">
+        <label>Nombre del Comprador</label>
+        <input asp-for="CompradorNombre" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Cédula</label>
+        <input asp-for="CompradorCedula" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Marca</label>
+        <input asp-for="VehiculoMarca" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Modelo</label>
+        <input asp-for="VehiculoModelo" class="form-control" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="/FormulariosDescargo" class="btn btn-secondary">Volver</a>
+
+</form>

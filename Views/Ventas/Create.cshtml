@@ -1,0 +1,100 @@
+﻿@model DealerSystem.Models.Ventas
+
+@{
+    ViewData["Title"] = "Crear Venta";
+}
+
+<h2>Registrar Venta</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- FECHA -->
+            <div class="form-group">
+                <label>Fecha</label>
+                <input asp-for="Fecha" type="datetime-local" class="form-control"
+                       value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+            </div>
+
+            <!-- VEHICULO -->
+            <div class="form-group">
+                <label>Vehículo</label>
+
+                <select asp-for="VehiculosId" class="form-control" id="VehiculoSelect">
+                    <option value="">Seleccione un vehículo</option>
+
+                    @foreach (var v in ViewBag.Vehiculos)
+                    {
+                        <option value="@v.Id" data-precio="@v.Precio">
+                            @v.Marca @v.Modelo
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <!-- COMPRADOR -->
+            <div class="form-group">
+                <label>Comprador</label>
+
+                <select asp-for="CompradorId" class="form-control">
+                    <option value="">Seleccione un comprador</option>
+
+                    @foreach (var c in ViewBag.Compradores)
+                    {
+                        <option value="@c.Id">@c.Nombre</option>
+                    }
+                </select>
+            </div>
+
+            <!-- PRECIO -->
+            <div class="form-group">
+                <label>Precio</label>
+                <input asp-for="Precio" id="Precio" class="form-control" />
+            </div>
+
+            <!-- TOTAL -->
+            <div class="form-group">
+                <label>Total</label>
+                <input asp-for="Total" id="Total" class="form-control" readonly />
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar Venta
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+        document.getElementById("VehiculoSelect").addEventListener("change", function(){
+
+            let precio = this.options[this.selectedIndex].getAttribute("data-precio");
+
+            if(precio){
+
+                let precioNum = parseFloat(precio);
+
+                document.getElementById("Precio").value = precioNum.toFixed(2);
+                document.getElementById("Total").value = precioNum.toFixed(2);
+
+            }
+        });
+    </script>
+
+}

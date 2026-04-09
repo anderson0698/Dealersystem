@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<h2 class="mb-4">📊 Dashboard del Dealer</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Vehículos Disponibles</h5>
+                <h2 class="text-success">@ViewBag.VehiculosDisponibles</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Vehículos Vendidos</h5>
+                <h2 class="text-danger">@ViewBag.VehiculosVendidos</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Total Ventas</h5>
+                <h2 class="text-primary">@ViewBag.TotalVentas</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <h5>Total Dinero</h5>
+                <h3 class="text-warning">RD$ @ViewBag.TotalDinero</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4>Últimas Ventas</h4>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Vehículo</th>
+            <th>Comprador</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var v in ViewBag.UltimasVentas)
+        {
+            <tr>
+                <td>@v.Fecha.ToShortDateString()</td>
+
+                <td>
+                    @v.Vehiculo?.Marca @v.Vehiculo?.Modelo
+                </td>
+
+                <td>
+                    @v.Comprador?.Nombre
+                </td>
+
+                <td>RD$ @v.Total</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

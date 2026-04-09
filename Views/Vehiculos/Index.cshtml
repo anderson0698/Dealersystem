@@ -1,0 +1,80 @@
+﻿@model IEnumerable<DealerSystem.Models.Vehiculos>
+
+@{
+    ViewData["Title"] = "Inventario de Vehículos";
+}
+
+<h1 class="mb-4">Inventario de Vehículos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">➕ Registrar Vehículo</a>
+</p>
+
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow">
+
+                <img src="@(string.IsNullOrEmpty(item.Imagen) ? "/imagenes/no-image.png" : item.Imagen)"
+                     class="card-img-top"
+                     style="height:220px; object-fit:cover;" />
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        @item.Marca @item.Modelo
+                    </h5>
+
+                    <p class="card-text">
+
+                        <strong>Año:</strong> @item.Anio <br />
+
+                        <strong>Color:</strong> @item.Color <br />
+
+                        <strong>Kilometraje:</strong> @item.Kilometraje km <br />
+
+                    </p>
+
+                    <h4 class="text-success">
+                        RD$ @item.Precio
+                    </h4>
+
+                    <p>
+                        <strong>Estado:</strong>
+
+                        @if (item.Estado == "Disponible")
+                        {
+                            <span class="badge bg-success">Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Vendido</span>
+                        }
+
+                    </p>
+
+                    <hr />
+
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm">
+                        Editar
+                    </a>
+
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                        Detalles
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,67 @@
+﻿@model DealerSystem.Models.ActosVenta
+@{
+    ViewData["Title"] = "Acto de Venta";
+}
+
+<h2>Acto de Venta de Vehículo</h2>
+
+<form asp-action="ActoVenta" method="post">
+    <div class="mb-3">
+        <label asp-for="CompradorNombre" class="form-label"></label>
+        <input asp-for="CompradorNombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="CompradorCedula" class="form-label"></label>
+        <input asp-for="CompradorCedula" class="form-control" />
+    </div>
+
+    <h4>Datos del vehículo</h4>
+    <div class="mb-3">
+        <label asp-for="VehiculoTipo" class="form-label"></label>
+        <input asp-for="VehiculoTipo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehiculoMarca" class="form-label"></label>
+        <input asp-for="VehiculoMarca" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehiculoModelo" class="form-label"></label>
+        <input asp-for="VehiculoModelo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehiculoAno" class="form-label"></label>
+        <input asp-for="VehiculoAno" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehiculoColor" class="form-label"></label>
+        <input asp-for="VehiculoColor" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehiculoPlaca" class="form-label"></label>
+        <input asp-for="VehiculoPlaca" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="VehiculoChasis" class="form-label"></label>
+        <input asp-for="VehiculoChasis" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" type="number" step="0.01" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaContrato" class="form-label"></label>
+        <input asp-for="FechaContrato" class="form-control" type="date" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NotarioNombre" class="form-label"></label>
+        <input asp-for="NotarioNombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="NotarioMatricula" class="form-label"></label>
+        <input asp-for="NotarioMatricula" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Acto de Venta</button>
+</form>

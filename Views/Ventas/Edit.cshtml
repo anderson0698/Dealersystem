@@ -1,0 +1,103 @@
+﻿@model DealerSystem.Models.Ventas
+
+@{
+    ViewData["Title"] = "Editar Venta";
+}
+
+<h1>Editar Venta</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+                <label>Fecha</label>
+                <input asp-for="Fecha" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Vehículo</label>
+
+                <select asp-for="VehiculosId" class="form-control">
+
+                    @foreach (var v in ViewBag.Vehiculos)
+                    {
+                        <option value="@v.Id"
+                                selected="@(Model.VehiculosId == v.Id)">
+                            @v.Marca @v.Modelo
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label>Comprador</label>
+
+                <select asp-for="CompradorId" class="form-control">
+
+                    @foreach (var c in ViewBag.Compradores)
+                    {
+                        <option value="@c.Id"
+                                selected="@(Model.CompradorId == c.Id)">
+                            @c.Nombre
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label>Precio</label>
+                <input asp-for="Precio" id="Precio" class="form-control" />
+            </div>
+
+            
+
+            <div class="form-group">
+                <label>Total</label>
+                <input asp-for="Total" id="Total" class="form-control" readonly />
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar Cambios
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("Precio").addEventListener("input", function(){
+
+            let precio = parseFloat(this.value) || 0;
+
+            let itbis = precio * 0.18;
+
+            let total = precio + itbis;
+
+            document.getElementById("Itbis").value = itbis.toFixed(2);
+            document.getElementById("Total").value = total.toFixed(2);
+
+        });
+
+    </script>
+
+}

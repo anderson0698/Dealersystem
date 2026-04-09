@@ -1,0 +1,76 @@
+﻿@model DealerSystem.Models.Vehiculos
+
+<h2>🚗 Crear Vehículo</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label asp-for="Marca"></label>
+        <input asp-for="Marca" class="form-control" />
+        <span asp-validation-for="Marca" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Modelo"></label>
+        <input asp-for="Modelo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Tipo"></label>
+        <select asp-for="Tipo" class="form-select">
+            <option value="">-- Seleccione Tipo --</option>
+            <option>Carro</option>
+            <option>Jeepeta</option>
+            <option>Motor</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Anio"></label>
+        <input asp-for="Anio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Color"></label>
+        <input asp-for="Color" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Kilometraje"></label>
+        <input asp-for="Kilometraje" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PrecioCompra"></label>
+        <input asp-for="PrecioCompra" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio"></label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Placa"></label>
+        <input asp-for="Placa" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Chasis"></label>
+        <input asp-for="Chasis" class="form-control" />
+    </div>
+
+    <!-- 🔥 AQUÍ ESTÁ LA CLAVE -->
+    <div class="mb-3">
+        <label>Imagen del Vehículo</label>
+        <input type="file" name="imagenFile" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

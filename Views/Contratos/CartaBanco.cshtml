@@ -1,0 +1,27 @@
+﻿@model DealerSystem.Models.CartasBanco
+@{
+    ViewData["Title"] = "Carta al Banco";
+}
+
+<h2>Carta dirigida al Banco</h2>
+
+<form asp-action="CartaBanco" method="post">
+    <div class="mb-3">
+        <label asp-for="ClienteNombre" class="form-label"></label>
+        <input asp-for="ClienteNombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Banco" class="form-label"></label>
+        <input asp-for="Banco" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Motivo" class="form-label"></label>
+        <textarea asp-for="Motivo" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaContrato" class="form-label"></label>
+        <input asp-for="FechaContrato" class="form-control" type="date" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Carta al Banco</button>
+</form>

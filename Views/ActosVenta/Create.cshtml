@@ -1,0 +1,44 @@
+﻿@model DealerSystem.Models.ActosVenta
+
+<h2>Nuevo Acto de Venta</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="CompradorNombre" class="form-label"></label>
+        <input asp-for="CompradorNombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CompradorCedula" class="form-label"></label>
+        <input asp-for="CompradorCedula" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VehiculoMarca" class="form-label"></label>
+        <input asp-for="VehiculoMarca" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VehiculoModelo" class="form-label"></label>
+        <input asp-for="VehiculoModelo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaContrato" class="form-label"></label>
+        <input asp-for="FechaContrato" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

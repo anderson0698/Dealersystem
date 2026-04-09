@@ -1,0 +1,108 @@
+﻿@model IEnumerable<DealerSystem.Models.Ventas>
+
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<h1>Lista de Ventas</h1>
+
+@if (TempData["Ganancia"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Ganancia"]
+    </div>
+}
+
+<p>
+    <a href="/Ventas/Create" class="btn btn-success">
+        Registrar Venta
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Fecha</th>
+            <th>Vehículo</th>
+            <th>Comprador</th>
+            <th>Precio</th>
+            <th>Total</th>
+            <th>Ganancia</th>
+            <th>Acciones</th>
+            <th>Contratos</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <!-- DATOS -->
+                <td>@item.Fecha.ToShortDateString()</td>
+
+                <td>
+                    @item.Vehiculo?.Marca @item.Vehiculo?.Modelo
+                </td>
+
+                <td>
+                    @item.Comprador?.Nombre
+                </td>
+
+                <td>
+                    @item.Precio.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-DO"))
+                </td>
+
+                <td>
+                    @item.Total.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-DO"))
+                </td>
+
+                <td>
+                    @(item.Vehiculo != null
+                        ? (item.Precio - item.Vehiculo.PrecioCompra)
+                            .ToString("C", System.Globalization.CultureInfo.GetCultureInfo("es-DO"))
+                        : "RD$0.00")
+                </td>
+
+                <!-- ACCIONES -->
+                <td>
+                    <a href="/Ventas/Edit/@item.Id" class="btn btn-warning btn-sm mb-1">Editar</a>
+                    <a href="/Ventas/Details/@item.Id" class="btn btn-info btn-sm mb-1">Detalles</a>
+                    <a href="/Ventas/Delete/@item.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+
+                <!-- 🔥 CONTRATOS (NIVEL PRO) -->
+                <td>
+                    <a asp-controller="Contratos"
+                           asp-action="ActoVentaWord"
+                           asp-route-id="@item.Id"
+                           class="btn btn-primary btn-sm w-100 mb-1">
+                        Acto de Venta
+                    </a>
+
+                    <a asp-controller="Contratos"
+                           asp-action="PagareWord"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm w-100 mb-1">
+                        Pagaré
+                    </a>
+
+                    <a asp-controller="Contratos"
+                           asp-action="CartaBancoWord"
+                           asp-route-id="@item.Id"
+                           class="btn btn-info btn-sm w-100 mb-1">
+                        Carta Banco
+                    </a>
+
+                    <a asp-controller="Contratos"
+                           asp-action="DescargoWord"
+                           asp-route-id="@item.Id"
+                           class="btn btn-success btn-sm w-100">
+                        Descargo
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

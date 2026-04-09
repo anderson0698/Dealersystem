@@ -1,0 +1,49 @@
+﻿@model IEnumerable<DealerSystem.Models.Compradores>
+
+@{
+    ViewData["Title"] = "Lista de Compradores";
+}
+
+<h1 class="mb-4">Lista de Compradores</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">➕ Nuevo Comprador</a>
+</p>
+
+<table class="table table-striped table-hover shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Cédula</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Email</th>
+            <th style="width:200px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Cedula</td>
+                <td>@item.Telefono</td>
+                <td>@item.Direccion</td>
+                <td>@item.Email</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-sm">
+                        Editar
+                    </a>
+
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                        Detalles
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                        Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

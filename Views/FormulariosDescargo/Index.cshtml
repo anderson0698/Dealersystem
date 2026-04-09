@@ -1,0 +1,30 @@
+﻿@model IEnumerable<DealerSystem.Models.FormularioDescargoModel>
+
+<h2>Lista de Descargos</h2>
+
+<a href="/Contratos/FormularioDescargo" class="btn btn-success">Nuevo</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Cédula</th>
+            <th>Vehículo</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CompradorNombre</td>
+                <td>@item.CompradorCedula</td>
+                <td>@item.VehiculoMarca @item.VehiculoModelo</td>
+
+                <!-- 🔥 FIX AQUÍ -->
+                <td>@item.FechaContrato.ToShortDateString()</td>
+
+            </tr>
+        }
+    </tbody>
+</table>
