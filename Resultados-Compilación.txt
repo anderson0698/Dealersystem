@@ -1,4 +1,4 @@
-﻿Limpieza iniciada a las 12:33 a. m....
+﻿Limpieza iniciada a las 1:32 a. m....
 1>------ Operación Limpiar iniciada: Proyecto: DealerSystem, configuración: Debug Any CPU ------
 ========== Limpiar: 1 correcto, 0 con errores, 0 omitido ===========
-========== Limpiar completado a las 12:33 a. m. y tardó 06.940 segundos ==========
+========== Limpiar completado a las 1:32 a. m. y tardó 03.153 segundos ==========

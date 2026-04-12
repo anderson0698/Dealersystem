@@ -14,22 +14,23 @@ namespace DealerSystem.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly PasswordService _passwordService;
+        private readonly EmailService _emailService;
 
-        public AuthController(ApplicationDbContext context, PasswordService passwordService)
+        public AuthController(
+            ApplicationDbContext context,
+            PasswordService passwordService,
+            EmailService emailService)
         {
             _context = context;
             _passwordService = passwordService;
+            _emailService = emailService;
         }
 
-        // 🔓 LOGIN - Página pública
+        // =========================
+        // LOGIN
+        // =========================
         [AllowAnonymous]
-        public IActionResult Login()
-        {
-            if (User.Identity!.IsAuthenticated)
-                return RedirectToAction("Index", "Home");
-
-            return View();
-        }
+        public IActionResult Login() => View();
 
         [HttpPost]
         [AllowAnonymous]
@@ -47,10 +48,12 @@ namespace DealerSystem.Controllers
             if (!_passwordService.Verificar(password, user.PasswordHash))
             {
                 user.IntentosFallidos++;
+
                 if (user.IntentosFallidos >= 3)
                     user.Bloqueado = true;
 
                 await _context.SaveChangesAsync();
+
                 ViewBag.Error = "Contraseña incorrecta";
                 return View();
             }
@@ -72,7 +75,6 @@ namespace DealerSystem.Controllers
                 new AuthenticationProperties { IsPersistent = rememberMe }
             );
 
-            // Redirigir según rol
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 return Redirect(returnUrl);
 
@@ -84,7 +86,9 @@ namespace DealerSystem.Controllers
             };
         }
 
-        // 🚪 LOGOUT
+        // =========================
+        // LOGOUT
+        // =========================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -93,48 +97,107 @@ namespace DealerSystem.Controllers
             return RedirectToAction("Login");
         }
 
-        // 🔐 REGISTER SOLO ADMIN
-        [Authorize(Roles = "Admin")]
-        public IActionResult Register() => View();
-
-        [HttpPost]
-        [Authorize(Roles = "Admin")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Register(Usuario user, string password, string confirmarPassword)
-        {
-            if (password != confirmarPassword)
-            {
-                ViewBag.Error = "Las contraseñas no coinciden";
-                return View();
-            }
-
-            var existe = await _context.Usuarios.AnyAsync(x => x.Email == user.Email);
-            if (existe)
-            {
-                ViewBag.Error = "Ese email ya está registrado";
-                return View();
-            }
-
-            user.PasswordHash = _passwordService.Hash(password);
-
-            _context.Add(user);
-            await _context.SaveChangesAsync();
-
-            return RedirectToAction("Index", "Usuarios");
-        }
-
-        // 🔁 RECUPERAR CONTRASEÑA
+        // =========================
+        // FORGOT PASSWORD
+        // =========================
         [AllowAnonymous]
         public IActionResult ForgotPassword() => View();
 
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                ViewBag.Error = "Debes ingresar un email";
+                return View();
+            }
+
+            var user = await _context.Usuarios.FirstOrDefaultAsync(x => x.Email == email);
+
+            if (user == null)
+            {
+                ViewBag.Error = "El correo no existe";
+                return View();
+            }
+
+            var token = Guid.NewGuid().ToString();
+
+            user.TokenRecuperacion = token;
+            user.TokenExpira = DateTime.UtcNow.AddMinutes(15);
+
+            await _context.SaveChangesAsync();
+
+            var link = Url.Action("ResetPassword", "Auth", new { token }, Request.Scheme);
+
+            try
+            {
+                _emailService.Enviar(
+                    user.Email,
+                    "Recuperación de contraseña",
+                    $@"<h3>Recuperación de cuenta</h3>
+                       <p>Haz clic en el siguiente botón:</p>
+                       <a href='{link}'>Reset Password</a>
+                       <p>Este enlace expira en 15 minutos</p>"
+                );
+            }
+            catch
+            {
+                ViewBag.Error = "No se pudo enviar el correo";
+                return View();
+            }
+
+            ViewBag.Message = "Revisa tu correo para continuar";
+            return View();
+        }
+
+        // =========================
+        // RESET PASSWORD
+        // =========================
         [AllowAnonymous]
         public IActionResult ResetPassword(string token)
         {
+            if (string.IsNullOrEmpty(token))
+                return RedirectToAction("Login");
+
             ViewBag.Token = token;
             return View();
         }
 
-        // Página acceso denegado
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(string token, string password, string confirmPassword)
+        {
+            if (password != confirmPassword)
+            {
+                ViewBag.Error = "Las contraseñas no coinciden";
+                ViewBag.Token = token;
+                return View();
+            }
+
+            var user = await _context.Usuarios
+                .FirstOrDefaultAsync(x => x.TokenRecuperacion == token);
+
+            if (user == null || user.TokenExpira < DateTime.UtcNow)
+            {
+                ViewBag.Error = "Token inválido o expirado";
+                return View();
+            }
+
+            user.PasswordHash = _passwordService.Hash(password);
+            user.TokenRecuperacion = null;
+            user.TokenExpira = null;
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Login");
+        }
+
+        // =========================
+        // DENIED
+        // =========================
         public IActionResult Denied() => View();
     }
 }

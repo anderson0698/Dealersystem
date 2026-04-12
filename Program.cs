@@ -1,4 +1,5 @@
 using DealerSystem.Data;
+using DealerSystem.Models;
 using DealerSystem.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -6,48 +7,48 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 var builder = WebApplication.CreateBuilder(args);
 
 // =========================
-// Servicios MVC
+// MVC
 // =========================
 builder.Services.AddControllersWithViews();
 
 // =========================
-// Configuración de DB
+// DB
 // =========================
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // =========================
-// Configuración de autenticación
+// AUTH
 // =========================
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = "/Auth/Login";           // Página de login
-        options.AccessDeniedPath = "/Auth/Denied";   // Acceso denegado
+        options.LoginPath = "/Auth/Login";
+        options.AccessDeniedPath = "/Auth/Denied";
         options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
-        options.SlidingExpiration = true;            // Extiende sesión automáticamente
+        options.SlidingExpiration = true;
     });
 
 // =========================
-// Protección global de rutas
+// AUTHORIZATION
 // =========================
 builder.Services.AddAuthorization(options =>
 {
-    // Por defecto, todas las rutas requieren autenticación
     options.FallbackPolicy = options.DefaultPolicy;
 });
 
 // =========================
-// Servicios propios
+// SERVICES
 // =========================
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<LogService>();
 builder.Services.AddScoped<WordService>();
+builder.Services.AddScoped<EmailService>();
 
 var app = builder.Build();
 
 // =========================
-// Middleware
+// MIDDLEWARE
 // =========================
 if (!app.Environment.IsDevelopment())
 {
@@ -64,25 +65,42 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // =========================
-// Rutas
+// ROUTES
 // =========================
-
-// Página pública de vehículos (inicio del sitio)
 app.MapControllerRoute(
     name: "public",
     pattern: "{controller=Public}/{action=Vehiculos}/{id?}");
 
-// Login y autenticación
 app.MapControllerRoute(
     name: "auth",
     pattern: "{controller=Auth}/{action=Login}/{id?}");
 
-// Panel administrativo protegido
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 // =========================
-// Ejecutar app
+// 🔥 AUTO CREAR ADMIN (CLAVE PARA QUE TE FUNCIONE)
 // =========================
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var passwordService = scope.ServiceProvider.GetRequiredService<PasswordService>();
+
+    if (!context.Usuarios.Any(x => x.Email == "tony@gmail.com"))
+    {
+        context.Usuarios.Add(new Usuario
+        {
+            Nombre = "Admin",
+            Email = "tony@gmail.com",
+            PasswordHash = passwordService.Hash("123456"),
+            Rol = "Admin",
+            IntentosFallidos = 0,
+            Bloqueado = false
+        });
+
+        context.SaveChanges();
+    }
+}
+
 app.Run();
